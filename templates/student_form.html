@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}{{ action }} Estudiante{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white py-3">
+                <h4 class="mb-0">{{ action }} Estudiante</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="first_name" class="form-label">Nombre *</label>
+                            <input type="text" class="form-control" id="first_name" name="first_name" value="{{ student['first_name'] if student else '' }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="last_name" class="form-label">Apellido *</label>
+                            <input type="text" class="form-control" id="last_name" name="last_name" value="{{ student['last_name'] if student else '' }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="cedula" class="form-label">Cédula / Documento ID *</label>
+                            <input type="text" class="form-control" id="cedula" name="cedula" value="{{ student['cedula'] if student else '' }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Correo electrónico *</label>
+                            <input type="email" class="form-control" id="email" name="email" value="{{ student['email'] if student else '' }}" required>
+                        </div>
+                        <div class="col-md-8">
+                            <label for="career" class="form-label">Carrera *</label>
+                            <input type="text" class="form-control" id="career" name="career" placeholder="Ej. Ingeniería en Sistemas" value="{{ student['career'] if student else '' }}" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="semester" class="form-label">Semestre *</label>
+                            <input type="number" class="form-control" id="semester" name="semester" min="1" max="12" value="{{ student['semester'] if student else '1' }}" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="document" class="form-label">Archivo adjunto (Foto o PDF - Máx. 10 MB)</label>
+                            <input class="form-control" type="file" id="document" name="document" accept=".png,.jpg,.jpeg,.gif,.pdf">
+                            {% if student and student['original_file_name'] %}
+                                <div class="form-text text-primary">
+                                    Archivo actual: <strong>{{ student['original_file_name'] }}</strong> (subir uno nuevo lo reemplazará).
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save me-1"></i>Guardar Estudiante
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

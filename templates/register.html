@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Registro de Usuario{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <i class="bi bi-person-plus-fill text-primary fs-1"></i>
+                    <h3 class="mt-2">Crear Cuenta</h3>
+                    <p class="text-muted small">Regístrate para administrar estudiantes</p>
+                </div>
+
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="full_name" class="form-label">Nombre completo</label>
+                        <input type="text" class="form-control" id="full_name" name="full_name" placeholder="Ej. María Fernanda López" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Correo electrónico</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="usuario@universidad.edu" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="password" class="form-label">Contraseña</label>
+                        <input type="password" class="form-control" id="password" name="password" minlength="6" placeholder="Mínimo 6 caracteres" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">Registrarse</button>
+                </form>
+
+                <hr class="my-4">
+                <p class="text-center mb-0 small">
+                    ¿Ya tienes una cuenta? <a href="{{ url_for('login') }}" class="text-decoration-none">Inicia sesión aquí</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

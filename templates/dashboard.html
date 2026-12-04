@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}Panel de Estudiantes{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+    <div>
+        <h2 class="mb-0">Estudiantes Universitarios</h2>
+        <p class="text-muted mb-0">Total registrados: <strong>{{ students|length }}</strong></p>
+    </div>
+    <a href="{{ url_for('create_student') }}" class="btn btn-success">
+        <i class="bi bi-plus-lg me-1"></i>Nuevo Estudiante
+    </a>
+</div>
+
+<!-- Barra de Búsqueda -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="GET" action="{{ url_for('dashboard') }}" class="row g-2">
+            <div class="col-md-9">
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" class="form-control border-start-0" name="q" value="{{ search_query }}" placeholder="Buscar por nombre, apellido, cédula o correo...">
+                </div>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-grow-1">Buscar</button>
+                {% if search_query %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">Limpiar</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Tabla de Estudiantes -->
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Cédula</th>
+                    <th>Nombre Completo</th>
+                    <th>Correo</th>
+                    <th>Carrera</th>
+                    <th class="text-center">Semestre</th>
+                    <th class="text-center">Archivo</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if students %}
+                    {% for student in students %}
+                    <tr>
+                        <td class="fw-semibold">{{ student['cedula'] }}</td>
+                        <td>{{ student['first_name'] }} {{ student['last_name'] }}</td>
+                        <td>{{ student['email'] }}</td>
+                        <td>{{ student['career'] }}</td>
+                        <td class="text-center">
+                            <span class="badge bg-info text-dark">{{ student['semester'] }}°</span>
+                        </td>
+                        <td class="text-center">
+                            {% if student['file_name'] %}
+                                <a href="{{ url_for('uploaded_file', filename=student['file_name']) }}" target="_blank" class="btn btn-sm btn-outline-secondary" title="Ver archivo">
+                                    <i class="bi bi-paperclip"></i> Ver
+                                </a>
+                            {% else %}
+                                <span class="text-muted small">Sin archivo</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end">
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a href="{{ url_for('view_student', student_id=student['id']) }}" class="btn btn-outline-primary" title="Ver detalles">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="{{ url_for('edit_student', student_id=student['id']) }}" class="btn btn-outline-warning" title="Editar">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <form action="{{ url_for('delete_student', student_id=student['id']) }}" method="POST" class="d-inline" onsubmit="return confirm('¿Estás seguro de eliminar a {{ student.first_name }} {{ student.last_name }}?');">
+                                    <button type="submit" class="btn btn-outline-danger" title="Eliminar">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                            No se encontraron estudiantes registrados.
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
